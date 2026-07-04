@@ -19,6 +19,17 @@ h1, h2, h3, h4 {
     padding-top: 1.5rem;
     border-top: 1px solid var(--border);
 
+    // Gradient marker bar above each major heading
+    &::before {
+      content: "";
+      display: block;
+      width: 32px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--gradient-brand);
+      margin-bottom: 0.6rem;
+    }
+
     &:first-of-type { border-top: none; padding-top: 0; }
   }
 

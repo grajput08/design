@@ -305,7 +305,7 @@ function readingTime(blocks) {
 
 function renderHome() {
   document.title = "Frontend Developer Interview Guide — 6 Years Experience";
-  const totalQuestions = "500+";
+  const totalQuestions = "480+";
   app.innerHTML = "";
 
   const hero = el("section", { class: "hero" });
@@ -379,6 +379,13 @@ async function renderSection(id, headingSlug) {
 
   app.innerHTML = "";
   const header = el("header");
+  const meta0 = SECTIONS.find((s) => s.id === id);
+  if (meta0) {
+    header.appendChild(
+      el("span", { class: "section-eyebrow" },
+        `<span aria-hidden="true">${meta0.icon}</span>${escapeHtml(meta0.group)}`)
+    );
+  }
   header.appendChild(el("h1", {}, inline(section.title)));
   if (section.description)
     header.appendChild(el("p", { class: "section-lede" }, inline(section.description)));

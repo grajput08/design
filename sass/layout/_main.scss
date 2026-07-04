@@ -23,6 +23,23 @@
   margin: 0 auto;
 }
 
+// Eyebrow chip above section titles (icon + group name)
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 0.3em 0.85em;
+  margin-bottom: 1rem;
+}
+
 // Section header meta row (reading time, question count)
 .section-meta {
   display: flex;

@@ -36,11 +36,12 @@
       margin-top: 0.1rem;
       font-size: 0.66rem;
       font-weight: 700;
-      color: var(--accent-strong);
-      background: var(--accent-soft);
+      color: #fff;
+      background: var(--gradient-brand);
       border-radius: var(--radius-sm);
-      padding: 0.25em 0.5em;
+      padding: 0.25em 0.55em;
       letter-spacing: 0.03em;
+      box-shadow: 0 1px 4px rgba(99, 102, 241, 0.35);
     }
 
     .chevron {
@@ -54,7 +55,12 @@
     }
   }
 
-  &[open] summary .chevron { transform: rotate(180deg); }
+  &[open] {
+    summary .chevron { transform: rotate(180deg); }
+    // Accent rail marks the expanded question
+    box-shadow: inset 3px 0 0 var(--accent);
+    background: var(--bg-active);
+  }
 
   .accordion-body {
     padding: 0.25rem 1.15rem 1.15rem 1.15rem;

@@ -22,11 +22,11 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
-  <!-- Set theme before first paint to avoid a flash of wrong theme -->
+  <!-- Set theme before first paint to avoid a flash of wrong theme.
+       Dark is the default; a stored preference wins. -->
   <script>
     (function () {
-      var t = localStorage.getItem("fig-theme");
-      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var t = localStorage.getItem("fig-theme") || "dark";
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
