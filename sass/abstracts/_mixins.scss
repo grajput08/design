@@ -1,0 +1,46 @@
+@use "variables" as *;
+
+// ---- Responsive breakpoints (mobile-first) ----
+@mixin sm { @media (min-width: $bp-sm) { @content; } }
+@mixin md { @media (min-width: $bp-md) { @content; } }
+@mixin lg { @media (min-width: $bp-lg) { @content; } }
+@mixin xl { @media (min-width: $bp-xl) { @content; } }
+
+@mixin below-lg { @media (max-width: ($bp-lg - 0.02px)) { @content; } }
+@mixin below-md { @media (max-width: ($bp-md - 0.02px)) { @content; } }
+
+// ---- Accessible focus ring (keyboard only) ----
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+// ---- Glassmorphism surface ----
+@mixin glass {
+  background: var(--bg-glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+// ---- Truncate single line ----
+@mixin truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// ---- Custom scrollbar ----
+@mixin thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+
+  &::-webkit-scrollbar { width: 6px; height: 6px; }
+  &::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+  }
+  &::-webkit-scrollbar-track { background: transparent; }
+}

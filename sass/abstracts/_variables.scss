@@ -1,0 +1,128 @@
+// ============================================================
+// Design Tokens — premium SaaS docs aesthetic
+// Light + Dark theme via CSS custom properties
+// ============================================================
+
+// SCSS-level constants (compile-time)
+$font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, sans-serif;
+$font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+  Consolas, "Liberation Mono", monospace;
+
+$sidebar-width: 280px;
+$toc-width: 240px;
+$header-height: 64px;
+$content-max: 860px;
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+$bp-2xl: 1536px;
+
+:root {
+  // ---- Brand ----
+  --accent: #6366f1;
+  --accent-strong: #4f46e5;
+  --accent-soft: rgba(99, 102, 241, 0.1);
+  --accent-border: rgba(99, 102, 241, 0.35);
+  --gradient-brand: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+  --gradient-text: linear-gradient(90deg, #6366f1, #a855f7 55%, #ec4899);
+
+  // ---- Surfaces (light) ----
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+  --bg-panel: #f4f4f5;
+  --bg-hover: rgba(24, 24, 27, 0.045);
+  --bg-active: rgba(99, 102, 241, 0.09);
+  --bg-code: #f6f7f9;
+  --bg-code-block: #16181d;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+
+  // ---- Borders ----
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+
+  // ---- Text ----
+  --text: #18181b;
+  --text-secondary: #3f3f46;
+  --text-muted: #71717a;
+  --text-faint: #a1a1aa;
+  --text-invert: #fafafa;
+
+  // ---- Semantic ----
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.1);
+  --warning: #b45309;
+  --warning-soft: rgba(217, 119, 6, 0.1);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.08);
+  --info: #0369a1;
+  --info-soft: rgba(2, 132, 199, 0.09);
+
+  // ---- Code syntax (on dark code blocks, both themes) ----
+  --code-text: #e2e8f0;
+  --code-keyword: #c792ea;
+  --code-string: #a5d6a7;
+  --code-number: #f78c6c;
+  --code-comment: #6b7280;
+  --code-function: #82aaff;
+  --code-tag: #f07178;
+  --code-attr: #ffcb6b;
+  --code-punct: #89909b;
+
+  // ---- Effects ----
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.1);
+  --ring: 0 0 0 3px rgba(99, 102, 241, 0.35);
+
+  // ---- Radii ----
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --accent: #818cf8;
+  --accent-strong: #a5b4fc;
+  --accent-soft: rgba(129, 140, 248, 0.14);
+  --accent-border: rgba(129, 140, 248, 0.4);
+
+  --bg: #0a0a0c;
+  --bg-subtle: #0f0f12;
+  --bg-panel: #16161a;
+  --bg-hover: rgba(244, 244, 245, 0.06);
+  --bg-active: rgba(129, 140, 248, 0.14);
+  --bg-code: #1b1b20;
+  --bg-code-block: #131418;
+  --bg-glass: rgba(10, 10, 12, 0.72);
+
+  --border: #26262b;
+  --border-strong: #3f3f46;
+
+  --text: #f4f4f5;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-faint: #71717a;
+  --text-invert: #18181b;
+
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.12);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.12);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.12);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}

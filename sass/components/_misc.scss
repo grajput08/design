@@ -1,0 +1,118 @@
+@use "../abstracts" as *;
+
+// ---- Buttons ----
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  @include focus-ring;
+
+  &:hover { text-decoration: none; transform: translateY(-1px); }
+
+  &.btn-primary {
+    background: var(--gradient-brand);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+
+    &:hover { box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45); }
+  }
+
+  &.btn-secondary {
+    background: var(--bg-panel);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+
+    &:hover { border-color: var(--accent-border); }
+  }
+}
+
+// ---- Callouts ----
+.callout {
+  display: flex;
+  gap: 0.8rem;
+  margin: 1.25rem 0 1.75rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid;
+  font-size: 0.9rem;
+
+  .callout-icon { flex-shrink: 0; font-size: 1rem; line-height: 1.5; }
+
+  .callout-body {
+    color: var(--text-secondary);
+
+    strong:first-child { display: block; margin-bottom: 0.2rem; }
+    p { margin: 0 0 0.5rem; max-width: none; }
+    p:last-child { margin: 0; }
+  }
+
+  &.callout-info { border-color: var(--info); border-color: color-mix(in srgb, var(--info) 35%, transparent); background: var(--info-soft); }
+  &.callout-tip { border-color: color-mix(in srgb, var(--success) 35%, transparent); background: var(--success-soft); }
+  &.callout-warn { border-color: color-mix(in srgb, var(--warning) 35%, transparent); background: var(--warning-soft); }
+  &.callout-danger { border-color: color-mix(in srgb, var(--danger) 35%, transparent); background: var(--danger-soft); }
+}
+
+// ---- Tables ----
+.table-wrap {
+  margin: 1.25rem 0 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  @include thin-scrollbar;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+
+    th {
+      text-align: left;
+      font-weight: 650;
+      padding: 0.7rem 1rem;
+      background: var(--bg-panel);
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+
+      code {
+        font-family: $font-mono;
+        font-size: 0.8em;
+        background: var(--bg-code);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.1em 0.35em;
+      }
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--bg-hover); }
+  }
+}
+
+// ---- Section reveal animation ----
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+}

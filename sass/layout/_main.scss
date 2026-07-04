@@ -1,0 +1,122 @@
+@use "../abstracts" as *;
+
+.layout {
+  padding-top: $header-height;
+}
+
+.main-content {
+  min-width: 0;
+  padding: 2rem 1.25rem 5rem;
+
+  @include lg {
+    margin-left: $sidebar-width;
+    padding: 2.5rem 3rem 6rem;
+  }
+
+  @include xl {
+    margin-right: $toc-width + 40px;
+  }
+}
+
+.content-inner {
+  max-width: $content-max;
+  margin: 0 auto;
+}
+
+// Section header meta row (reading time, question count)
+.section-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0 2rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+
+  .meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+
+    svg { width: 14px; height: 14px; }
+  }
+}
+
+.section-lede {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 68ch;
+}
+
+// Prev / next pagination footer
+.section-pager {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+
+  @include sm { grid-template-columns: 1fr 1fr; }
+
+  .pager-link {
+    display: block;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-subtle);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+
+    &:hover {
+      border-color: var(--accent-border);
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+
+    .pager-dir {
+      font-size: 0.75rem;
+      color: var(--text-faint);
+      margin-bottom: 0.2rem;
+    }
+
+    .pager-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    &.pager-next { text-align: right; }
+    &:only-child.pager-next { grid-column: 2; }
+  }
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 80;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  @include focus-ring;
+
+  &.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  &:hover { color: var(--accent); border-color: var(--accent-border); }
+
+  svg { width: 18px; height: 18px; }
+}

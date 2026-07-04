@@ -1,0 +1,142 @@
+@use "../abstracts" as *;
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: $header-height;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--border);
+  @include glass;
+
+  @include lg {
+    padding: 0 1.5rem;
+  }
+}
+
+// Reading progress bar pinned to header's bottom edge
+.progress-bar {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--gradient-brand);
+  z-index: 101;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  @include truncate;
+
+  &:hover { text-decoration: none; }
+
+  .brand-mark {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-md);
+    background: var(--gradient-brand);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .brand-badge {
+    display: none;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 999px;
+    padding: 0.15em 0.6em;
+    white-space: nowrap;
+
+    @include md { display: inline-block; }
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+  @include focus-ring;
+
+  &:hover {
+    background: var(--bg-hover);
+    color: var(--text);
+  }
+
+  svg { width: 18px; height: 18px; }
+}
+
+// Fake search input that opens the search dialog
+.search-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  height: 36px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  @include focus-ring;
+
+  &:hover { border-color: var(--border-strong); background: var(--bg-panel); }
+
+  svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+  .search-label { display: none; }
+  .kbd { display: none; }
+
+  @include md {
+    width: 230px;
+    .search-label { display: inline; margin-right: auto; }
+    .kbd { display: inline-block; }
+  }
+}
+
+.menu-toggle {
+  @include lg { display: none; }
+}
+
+// Theme toggle shows one icon at a time
+.theme-toggle {
+  .icon-sun { display: none; }
+  .icon-moon { display: block; }
+}
+
+[data-theme="dark"] .theme-toggle {
+  .icon-sun { display: block; }
+  .icon-moon { display: none; }
+}

@@ -1,0 +1,93 @@
+@use "../abstracts" as *;
+
+.sidebar {
+  position: fixed;
+  top: $header-height;
+  bottom: 0;
+  left: 0;
+  z-index: 90;
+  width: $sidebar-width;
+  padding: 1.25rem 0.9rem 2rem;
+  overflow-y: auto;
+  background: var(--bg-subtle);
+  border-right: 1px solid var(--border);
+  transform: translateX(-100%);
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+  @include thin-scrollbar;
+
+  &.is-open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  @include lg {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+// Mobile overlay behind the drawer
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+
+  &.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @include lg { display: none; }
+}
+
+.nav-group {
+  margin-bottom: 1.4rem;
+
+  .nav-group-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+    padding: 0 0.65rem;
+    margin-bottom: 0.45rem;
+  }
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: background 0.12s ease, color 0.12s ease;
+  @include focus-ring;
+
+  &:hover {
+    background: var(--bg-hover);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-icon {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    opacity: 0.8;
+  }
+
+  &[aria-current="page"] {
+    background: var(--bg-active);
+    color: var(--accent-strong);
+    font-weight: 600;
+
+    .nav-icon { opacity: 1; }
+  }
+}

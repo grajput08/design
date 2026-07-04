@@ -1,0 +1,14 @@
+// ============================================================
+// Frontend Interview Guide — main stylesheet entry
+// 7-1-inspired architecture:
+//   abstracts/  → tokens, mixins (no CSS output except :root vars)
+//   base/       → reset, typography, utilities
+//   layout/     → header, sidebar, main, toc
+//   components/ → hero, cards, accordion, code, search, misc
+// Compile: npx sass sass/main.scss styles.css --style=compressed
+// ============================================================
+
+@use "abstracts";
+@use "base";
+@use "layout";
+@use "components";

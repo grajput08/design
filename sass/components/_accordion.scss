@@ -1,0 +1,89 @@
+@use "../abstracts" as *;
+
+// Q&A accordions built on native <details>/<summary> for a11y
+.accordion-group {
+  margin: 1.25rem 0 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.accordion {
+  border-bottom: 1px solid var(--border);
+
+  &:last-child { border-bottom: none; }
+
+  summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.95rem 1.15rem;
+    cursor: pointer;
+    font-weight: 550;
+    font-size: 0.92rem;
+    color: var(--text);
+    list-style: none;
+    transition: background 0.12s ease;
+    @include focus-ring;
+
+    &::-webkit-details-marker { display: none; }
+
+    &:hover { background: var(--bg-hover); }
+
+    .q-badge {
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.25em 0.5em;
+      letter-spacing: 0.03em;
+    }
+
+    .chevron {
+      flex-shrink: 0;
+      margin-left: auto;
+      margin-top: 0.25rem;
+      width: 14px;
+      height: 14px;
+      color: var(--text-faint);
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &[open] summary .chevron { transform: rotate(180deg); }
+
+  .accordion-body {
+    padding: 0.25rem 1.15rem 1.15rem 1.15rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+
+    @include md { padding-left: 3.1rem; }
+
+    p { margin-bottom: 0.75rem; max-width: none; }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol { margin: 0.5rem 0 0.75rem 1.1rem; }
+
+    pre { margin: 0.75rem 0; }
+  }
+}
+
+// Difficulty tags on coding questions
+.tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.22em 0.7em;
+  margin-left: 0.5rem;
+
+  &.tag-easy { color: var(--success); background: var(--success-soft); }
+  &.tag-medium { color: var(--warning); background: var(--warning-soft); }
+  &.tag-hard { color: var(--danger); background: var(--danger-soft); }
+}
